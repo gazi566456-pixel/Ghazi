@@ -3,13 +3,16 @@ workflows:
     name: Android Native Build
     max_build_duration: 60
     scripts:
-      - name: التحقق من الملفات
-        script: ls -R
-      - name: بناء ملف APK
+      - name: البحث عن ملف gradlew وتشغيله
         script: |
-          # البحث عن ملف gradlew وتشغيله أينما كان
-          chmod +x gradlew || true
+          # البحث عن ملف gradlew في المجلد الحالي والمجلدات الفرعية
+          GRADLEW_PATH=$(find . -name gradlew | head -n 1)
+          if [ -z "$GRADLEW_PATH" ]; then
+            echo "خطأ: لم يتم العثور على ملف gradlew في المشروع!"
+            exit 1
+          fi
+          chmod +x "$GRADLEW_PATH"
+          cd "$(dirname "$GRADLEW_PATH")"
           ./gradlew assembleRelease
     artifacts:
-      - app/build/outputs/apk/release/*.apk
-      - build/outputs/apk/release/*.apk
+      - "**/build/outputs/apk/release/*.apk"
