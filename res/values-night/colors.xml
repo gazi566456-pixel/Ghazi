@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="colorOnSurface">#ffffffff</color>
+<color name="colorSurface">#ff222222</color>
+<color name="dlg_dchat_bg">#ff323232</color>
+</resources>

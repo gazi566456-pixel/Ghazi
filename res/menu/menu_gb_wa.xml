@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+	<item android:icon="@drawable/ic_wa_outline_white" android:id="@id/action_open_gb_wa" android:orderInCategory="2" android:title="@string/gb_wa" app:showAsAction="always" />
+</menu>
